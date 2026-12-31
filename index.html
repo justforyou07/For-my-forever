@@ -667,27 +667,50 @@ function animate() {
 
   });
 
-  shootingStars.forEach((s, i) => {
+  
+shootingStars.forEach((s, i) => {
 
-    ctx.beginPath();
-    ctx.moveTo(s.x, s.y);
-    ctx.lineTo(s.x - s.length, s.y + s.length * .45);
+  const tailX = s.x - s.length;
+  const tailY = s.y - s.length * 0.45;
 
-    ctx.strokeStyle = `rgba(255,220,255,${s.opacity})`;
-    ctx.lineWidth = 2;
-    ctx.shadowBlur = 15;
-    ctx.shadowColor = "#f5baff";
-    ctx.stroke();
+  // Glowing fading tail
+  const gradient = ctx.createLinearGradient(
+    s.x, s.y, tailX, tailY
+  );
 
-    s.x += s.speed;
-    s.y += s.speed * .45;
-    s.opacity -= .015;
+  gradient.addColorStop(0, `rgba(255,255,255,${s.opacity})`);
+  gradient.addColorStop(0.25, `rgba(255,190,255,${s.opacity * 0.8})`);
+  gradient.addColorStop(0.65, `rgba(192,115,255,${s.opacity * 0.4})`);
+  gradient.addColorStop(1, "rgba(160,100,255,0)");
 
-    if (s.opacity <= 0) {
-      shootingStars.splice(i, 1);
-    }
+  ctx.beginPath();
+  ctx.moveTo(s.x, s.y);
+  ctx.lineTo(tailX, tailY);
+  ctx.strokeStyle = gradient;
+  ctx.lineWidth = 2.5;
+  ctx.lineCap = "round";
+  ctx.shadowBlur = 20;
+  ctx.shadowColor = "#e6a0ff";
+  ctx.stroke();
 
-  });
+  // Bright glowing head
+  ctx.beginPath();
+  ctx.arc(s.x, s.y, 2.5, 0, Math.PI * 2);
+  ctx.fillStyle = "#ffffff";
+  ctx.shadowBlur = 25;
+  ctx.shadowColor = "#ffffff";
+  ctx.fill();
+
+  s.x += s.speed;
+  s.y += s.speed * 0.45;
+  s.opacity -= 0.018;
+
+  if (s.opacity <= 0) {
+    shootingStars.splice(i, 1);
+  }
+
+});
+
 
   requestAnimationFrame(animate);
 }
