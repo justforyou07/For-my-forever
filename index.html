@@ -282,16 +282,18 @@ body::before {
   font-size: 23px;
 }
 
-/* LETTER */
+/* BEAUTIFUL LOVE LETTER */
 
 .envelope {
   position: relative;
-  width: 260px;
-  height: 170px;
-  margin: 70px auto 30px;
-  background: #b778ad;
-  border-radius: 5px;
+  width: 280px;
+  max-width: calc(100vw - 44px);
+  height: 190px;
+  margin: 90px auto 45px;
+  background: linear-gradient(145deg, #d49acb, #a967a5);
+  border-radius: 10px;
   cursor: pointer;
+  box-shadow: 0 10px 35px #d47ab955;
 }
 
 .envelope::before {
@@ -299,9 +301,9 @@ body::before {
   position: absolute;
   top: 0;
   left: 0;
-  border-left: 130px solid transparent;
-  border-right: 130px solid transparent;
-  border-top: 105px solid #e6a8d3;
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-top: 105px solid #f0b5dc;
   transform-origin: top;
   transition: .7s;
   z-index: 3;
@@ -315,30 +317,40 @@ body::before {
   position: absolute;
   left: 15px;
   bottom: 10px;
-  width: 230px;
-  height: 140px;
-  padding: 18px;
-  background: #fff1ed;
-  color: #53334c;
+  width: calc(100% - 30px);
+  height: 150px;
+  padding: 22px 17px;
+  background: linear-gradient(145deg, #fff8f5, #ffeaf4);
+  color: #593c55;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 17px;
+  font-size: 19px;
+  line-height: 1.6;
+  border-radius: 8px;
+  box-shadow: 0 5px 25px #4a164422;
   overflow: hidden;
   transition: .8s;
   z-index: 2;
 }
 
 .envelope.open .letter {
-  transform: translateY(-120px);
-  height: 230px;
+  transform: translateY(-125px);
+  height: 260px;
   overflow-y: auto;
+  z-index: 5;
+}
+
+.envelope.open .seal {
+  opacity: 0;
 }
 
 .seal {
   position: absolute;
   top: 72px;
-  left: 110px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 4;
   font-size: 32px;
+  transition: .4s;
 }
 
 /* CUTE MEMORIES */
