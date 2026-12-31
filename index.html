@@ -632,7 +632,7 @@ function addShootingStar() {
   shootingStars.push({
     x: Math.random() * w,
     y: Math.random() * h * .65,
-    length: Math.random() * 100 + 50,
+    length: Math.random() * 45 + 35,
     speed: Math.random() * 9 + 7,
     opacity: 1
   });
@@ -687,7 +687,7 @@ shootingStars.forEach((s, i) => {
   ctx.moveTo(s.x, s.y);
   ctx.lineTo(tailX, tailY);
   ctx.strokeStyle = gradient;
-  ctx.lineWidth = 2.5;
+  ctx.lineWidth = 3.5;
   ctx.lineCap = "round";
   ctx.shadowBlur = 20;
   ctx.shadowColor = "#e6a0ff";
@@ -703,7 +703,7 @@ shootingStars.forEach((s, i) => {
 
   s.x += s.speed;
   s.y += s.speed * 0.45;
-  s.opacity -= 0.018;
+  s.opacity -= 0.025;
 
   if (s.opacity <= 0) {
     shootingStars.splice(i, 1);
