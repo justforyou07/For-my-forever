@@ -352,7 +352,19 @@ body::before {
   font-size: 32px;
   transition: .4s;
 }
+/* FIX LETTER FLAP OVERLAP */
+.envelope.open::before {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none;
+}
 
+.envelope.open .letter {
+  z-index: 10 !important;
+  transform: translateY(-125px);
+  height: 260px;
+  overflow-y: auto;
+}
 /* CUTE MEMORIES */
 
 .memories {
